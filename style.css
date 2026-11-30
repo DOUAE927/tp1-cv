@@ -1,5 +1,7 @@
 
- {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -23,7 +25,6 @@
     --arrondi: 12px;
 }
 
-
 body {
     font-family: Arial, Helvetica, sans-serif;
     background-color: var(--couleur-fond);
@@ -40,7 +41,6 @@ body {
     overflow: hidden;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
-
 
 .cv__entete {
     display: flex;
@@ -91,7 +91,11 @@ body {
     padding: var(--espace-lg);
 }
 
-section h2 {
+.profil h2,
+.formation h2,
+.experiences h2,
+.competences h2,
+.langues h2 {
     color: var(--couleur-principale);
     font-size: 1.3rem;
     border-bottom: 2px solid var(--couleur-secondaire);
@@ -99,7 +103,7 @@ section h2 {
     margin-bottom: var(--espace-sm);
 }
 
-section p {
+.cv__contenu p {
     margin-bottom: var(--espace-xs);
 }
 
@@ -140,6 +144,7 @@ section p {
     flex-wrap: wrap;
     gap: var(--espace-xs);
     list-style: none;
+    margin-bottom: var(--espace-md);
 }
 
 .competences__item {
@@ -150,11 +155,9 @@ section p {
     font-size: 0.9rem;
 }
 
-
 .langues ul {
     padding-left: var(--espace-lg);
 }
-
 
 .cv__footer {
     background-color: var(--couleur-principale);
@@ -168,7 +171,7 @@ section p {
     justify-content: center;
     gap: var(--espace-md);
     list-style: none;
-    margin: var(--espace-sm) 0;
+    margin-top: var(--espace-sm);
 }
 
 .cv__footer a {
@@ -176,16 +179,13 @@ section p {
     text-decoration: none;
 }
 
-
 a:focus-visible {
     outline: 3px solid var(--couleur-secondaire);
     outline-offset: 4px;
     border-radius: 3px;
 }
 
-
 @media (min-width: 768px) {
-
     .cv__entete {
         flex-direction: row;
         text-align: left;
@@ -201,5 +201,4 @@ a:focus-visible {
     .langues {
         grid-column: span 2;
     }
-
 }
